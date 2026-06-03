@@ -211,7 +211,7 @@ export default function ContentHistory() {
                         {capitalizeWord(item?.type)}
                       </span>
                       <p className="text-xs text-gray-500 font-medium">
-                        {moment(item?.createdAt).endOf("day").fromNow()}
+                        {moment(item?.createdAt).fromNow()}
                       </p>
                     </div>
                   </div>

@@ -110,7 +110,7 @@ export default function ImageHistory() {
                 <div className="p-4">
                   <div className="flex items-center justify-between mb-2">
                     <p className="text-xs text-gray-500 font-medium">
-                      {moment(image.createdAt).endOf("day").fromNow()}
+                      {moment(image.createdAt).fromNow()}
                     </p>
                     <span className="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full">
                       AI Generated
