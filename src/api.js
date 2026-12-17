@@ -18,4 +18,18 @@ api.interceptors.request.use(
   }
 );
 
+// If the token is expired or invalid, clear it and send the user to login
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const url = error.config?.url || "";
+    if (error.response?.status === 401 && !url.includes("/auth/")) {
+      localStorage.removeItem("token");
+      localStorage.removeItem("name");
+      window.location.href = "/login";
+    }
+    return Promise.reject(error);
+  }
+);
+
 export default api;

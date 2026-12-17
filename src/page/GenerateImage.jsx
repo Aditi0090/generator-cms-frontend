@@ -40,7 +40,7 @@ export default function GenerateImage() {
       const { data: res } = await generateImage(data);
       setGeneratedImage(res?.data?.image);
     } catch (error) {
-      console.log("Error in generating image: ".error);
+      console.log("Error in generating image:", error);
       setError("Failed to generate image. Please try again");
     } finally {
       setIsSubmitting(false);
